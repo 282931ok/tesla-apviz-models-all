@@ -1,8 +1,8 @@
 [gd_resource type="SpatialMaterial" format=2]
 
 [resource]
-flags_transparent = true
-params_cull_mode = 2
-albedo_color = Color( 0.0000, 0.0000, 0.0000, 0.0000 )
-metallic = 0.0000
-roughness = 0.6000
+albedo_color = Color( 0.1800, 0.1900, 0.2000, 0.0000 )
+true
+2
+roughness = 0.68
+metallic = 0.05
