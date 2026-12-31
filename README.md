@@ -14,8 +14,23 @@
 | roadster2hd | Roadster 2 白色 高清 | MODEL_3 | 1.0 |
 | rb22y | F1 RB22 (Model Y) | MODEL_Y | 1.3 |
 | sf26y | F1 SF-26 (Model Y) | MODEL_Y | 1.1 |
+| cybertruck-y | Cybertruck（Model Y 版） | MODEL_Y | 1.0 |
+| ae86-y | Toyota AE86 Trueno（Model Y 版） | MODEL_Y | 1.0 |
+| harrier-gr7-y | Harrier GR7 鹞式（Model Y 版） | MODEL_Y | 1.0 |
+| roadster2-y | Roadster 2 白色（Model Y 版） | MODEL_Y | 1.0 |
+| roadster2hd-y | Roadster 2 白色 高清（Model Y 版） | MODEL_Y | 1.0 |
 
 订阅地址：`https://github.com/<owner>/<repo>`（GitLab 同样支持）。
+
+### Model Y 重制版（`*-y`）
+
+pjaxcn 的 5 款都是 Model 3 场景（`Ego/3/Model_3.tscn`），直接换文件名丢进 `Ego/Y/` 会让 apviz 崩进重启循环。
+`*-y` 这 5 款走的是「保留原厂骨架、只换网格」：
+
+- 场景仍用原厂 `Ego/Y/Model_Y_High.tscn`，整棵节点树（灯光接线、轮毂、门轴 Spatial、镜头位）原样不动；
+- 只把车身、四门、前机盖/尾门、前后灯组、转向/刹车/倒车灯、充电口、车窗、后视镜引用的 Y 原生网格换成模型自带的 `ArrayMesh .tres`；
+- 被替换节点上的 `material/0..N` 覆盖已删除，车漆用模型自带材质；
+- 轮毂与灯光信号沿用原厂 Y（不追求轮毂、灯光造型适配），未上车验证。
 
 
 ## 快速开始：从别的订阅仓库收录模型
@@ -103,6 +118,12 @@ Model 3 MCU2 原厂 `ap_visualization.zip` 的 SHA-256（可在 `new_model.py --
 |---|---|
 | `2026.26.200.11` | `de19bdb307f9d75a5684745602d7da0356d2a789592e6d827d0462460f74bcce` |
 | `2025.45.32.1` | `a2581d407ed84973323ecd858d4871c890270b5e29cbd456a4a6959a6d94d6f7` |
+
+老款 Model Y（Intel MCU2）原厂 `ap_visualization.zip`：
+
+| 固件 | SHA-256 |
+|---|---|
+| `2025.05.1` | `6cfa2488b7623febdf1d143885464441f5b6ad0281aea5859dc91ca53ee4e55d` |
 
 其他固件请在 `apviz.json` 里换成自己车上的包哈希；手动安装或调试前务必备份原厂包。
 
